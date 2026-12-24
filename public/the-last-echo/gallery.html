@@ -7,7 +7,7 @@
     <title>Gameplay Gallery | The Last Echo</title>
     <meta
       name="description"
-      content="Explore original screenshots of The Last Echo's combat, offline rewards, equipment, abilities, bosses, dungeons, prestige, accessibility settings, privacy controls, and store."
+      content="Explore original v2.1 and v2.2 screenshots of The Last Echo: the Echo Warden and Chordbreaker, rhythm stave combat, bosses like Cinder and Mother Night, Frostveil Night, the world map, and Encore Cases."
     />
     <link
       rel="canonical"
@@ -17,11 +17,12 @@
     <link rel="icon" href="/the-last-echo/img/app-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Gameplay Gallery | The Last Echo" />
-    <meta property="og:description" content="Explore original screenshots of The Last Echo&#x27;s combat, offline rewards, equipment, abilities, bosses, dungeons, prestige, accessibility settings, privacy controls, and store." />
+    <meta property="og:description" content="Explore original v2.1 and v2.2 screenshots of The Last Echo: the Echo Warden and Chordbreaker, rhythm stave combat, bosses like Cinder and Mother Night, Frostveil Night, the world map, and Encore Cases." />
     <meta property="og:url" content="https://runs-it.com/the-last-echo/gallery.html" />
-    <meta property="og:image" content="https://runs-it.com/the-last-echo/img/og.png?v=2" />
+    <meta property="og:image" content="https://runs-it.com/the-last-echo/img/og-v21.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://runs-it.com/the-last-echo/img/og.png?v=2" />
+    <meta name="twitter:image" content="https://runs-it.com/the-last-echo/img/og-v21.png" />
+    <link rel="stylesheet" href="/the-last-echo/gallery-live.css?v=2" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -48,410 +49,199 @@
         <div class="eyebrow">Captured from the current game</div>
         <h1>Gameplay gallery</h1>
         <p class="dek">
-          A closer look at the real interfaces, progression systems, worlds, and
-          player controls available in The Last Echo.
+          A closer look at the real heroes, rhythm combat, bosses, and worlds
+          in the current version of The Last Echo.
         </p>
       </div>
     </section>
     <main class="page gallery-page" id="content">
       <p class="meta">
-        Original in-game captures · Current release on the App Store and Google Play · Updated November 26, 2026
+        Original in-game captures from v2.1 and v2.2 · Updated December 24, 2026
       </p>
+      <div class="gal-filters" role="group" aria-label="Filter screenshots">
+        <button type="button" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" data-cat="heroes" aria-pressed="false">Heroes</button>
+        <button type="button" data-cat="combat" aria-pressed="false">Combat &amp; Bosses</button>
+        <button type="button" data-cat="worlds" aria-pressed="false">Worlds &amp; Loot</button>
+      </div>
       <section class="gallery-group">
-        <h2>Starting out and returning</h2>
+        <h2>Pick your hero</h2>
         <p>
-          From the opening story to the home hub and offline reward summary,
-          these screens show how a session begins and how progress continues
-          while you are away.
+          The Last Echo has two heroes, each with its own weapons and class ability. Switch between the redesigned Echo Warden and Chordbreaker and pick a look before you head out.
         </p>
-        <div class="gallery-grid">
-          <figure>
+        <div class="gallery-grid g12">
+          <figure class="wide" data-cat="heroes">
             <img
-              src="/the-last-echo/screenshots/new/15-home-hub.png"
-              alt="Home hub connecting the major progression and activity screens"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/echo-warden-select-v21.webp"
+              alt="Character select screen showing the redesigned Echo Warden in the Midnight Ivory look, a ranged hero with the Harmonic Encore class ability"
+              width="1600"
+              height="736"
               loading="eager"
+              decoding="async"
             />
             <figcaption>
-              <strong>Home hub</strong>The central place for moving between
-              combat, upgrades, activities, and account features.
+              <strong>Echo Warden</strong>Ranged. Builds resonance with every shot and unleashes Harmonic Encore to empower your Chants.
             </figcaption>
           </figure>
-          <figure>
+          <figure class="wide" data-cat="heroes">
             <img
-              src="/the-last-echo/screenshots/new/01-opening-cutscene.png"
-              alt="Opening story cutscene introducing The Last Echo's world"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/chordbreaker-select-v21.webp"
+              alt="Character select screen showing the redesigned Chordbreaker in a dark coat with a red scarf, a melee hero with the Shatter Rhythm class ability"
+              width="1600"
+              height="736"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Opening cutscene</strong>The first story moment
-              establishes the world before regular progression begins.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/02-offline-rewards.png"
-              alt="Welcome Back panel listing elapsed offline time, currency, and AFK reward boxes"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Offline rewards</strong>The return summary explains how
-              long you were away and exactly what the prepared party earned.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/24-daily-objectives.png"
-              alt="Daily objectives screen with tasks, progress, and rewards"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Daily objectives</strong>Optional goals give active
-              sessions direction without replacing long-term progression.
+              <strong>Chordbreaker</strong>Melee. Builds combat momentum with each strike and slams into foes with Shatter Rhythm.
             </figcaption>
           </figure>
         </div>
       </section>
       <section class="gallery-group">
-        <h2>Combat, bosses, and worlds</h2>
+        <h2>Combat and bosses</h2>
         <p>
-          Normal encounters and bosses use the same readable combat foundation
-          while environments and challenge structures change around the party.
+          Time your Riffs to the beat on the stave, roll out of enemy attacks, and take on bosses and elites like Cinder, the Kitsune, and Mother Night.
         </p>
-        <div class="gallery-grid">
-          <figure>
+        <div class="gallery-grid g12">
+          <figure class="wide" data-cat="combat">
             <img
-              src="/the-last-echo/screenshots/new/03-early-battle.png"
-              alt="Early forest battle with player abilities, party health, enemy wave, and navigation visible"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/hero-mother-night-v21.webp"
+              alt="Echo Warden with prism rainbow wings fighting the Mother Night boss and her guards on stage 10-10"
+              width="2400"
+              height="1105"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Early battle</strong>A complete view of the auto-battle
-              HUD during the opening stages.
+              <strong>Mother Night</strong>The stage 10-10 boss and her guard markers, fought by the Echo Warden with prism wings.
             </figcaption>
           </figure>
-          <figure>
+          <figure class="wide" data-cat="combat">
             <img
-              src="/the-last-echo/screenshots/new/04-late-boss-battle.png"
-              alt="Developed party fighting a late-game boss in a distinct environment"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/stave-combat-landscape-v22.webp"
+              alt="Landscape Stave Combat in a cherry blossom garden: the Echo Warden with butterfly wings lands a PERFECT and triggers ENCORE against a Kitsune on stage 1-2"
+              width="1280"
+              height="720"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Later boss encounter</strong>A stronger build faces a more
-              demanding milestone encounter.
+              <strong>Stave combat</strong>Landscape Stave Combat: hit the notes on the stave, chain PERFECT timings, and trigger an ENCORE.
             </figcaption>
           </figure>
-          <figure>
+          <figure data-cat="combat">
             <img
-              src="/the-last-echo/screenshots/new/05-world-boss-battle.png"
-              alt="World-boss fight with boss health, party abilities, damage, and timer visible"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/cinder-boss-cherry-blossom-v22.webp"
+              alt="Portrait battle against the Cinder boss on stage 1-9 in a cherry blossom grove, with the stave and RIFF button below"
+              width="720"
+              height="1280"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>World boss</strong>A repeatable benchmark for testing
-              build damage and consistency.
+              <strong>Cinder</strong>The Cinder boss on stage 1-9, with the rhythm stave and RIFF controls.
             </figcaption>
           </figure>
-          <figure>
+          <figure data-cat="combat">
             <img
-              src="/the-last-echo/screenshots/new/06-world-boss-results.png"
-              alt="World-boss results screen showing the completed attempt and earned outcome"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/kitsune-elite-v22.webp"
+              alt="Portrait fight against the Kitsune elite on stage 1-8, showing a GOOD timing and Combo 3 on the rhythm stave"
+              width="720"
+              height="1280"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Boss results</strong>The result screen turns an attempt
-              into comparable build feedback.
+              <strong>Kitsune elite</strong>An elite Kitsune on stage 1-8. Dodge at the right moment to keep your combo going.
             </figcaption>
           </figure>
-          <figure>
+          <figure data-cat="combat">
             <img
-              src="/the-last-echo/screenshots/new/18-dungeon-selection.png"
-              alt="Dungeon selection interface with available activities and rewards"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/stave-rhythm-encore-v22.webp"
+              alt="Echo Warden landing a PERFECT hit with an ENCORE and Combo 9 against a pumpkin enemy in the forest on stage 1-4"
+              width="720"
+              height="1280"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Dungeon selection</strong>Dedicated activities offer goals
-              beyond the main stage path.
+              <strong>Perfect hits and Encore</strong>Nail the timing for a PERFECT, build your combo, and trigger an ENCORE.
             </figcaption>
           </figure>
-          <figure>
+          <figure data-cat="combat">
             <img
-              src="/the-last-echo/screenshots/new/29-environment-frost.png"
-              alt="Battle taking place in a cold frost-themed environment"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/frostveil-night-portrait-v22.webp"
+              alt="Frostveil Night on stage 7-4: the Echo Warden in a winter sweater stands by lanterns and a campfire in falling snow, with the portrait rhythm controls below"
+              width="720"
+              height="1280"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Frost environment</strong>A colder world gives later
-              progression its own visual identity.
+              <strong>Frostveil Night</strong>World 7 at night: falling snow, lantern light, and a campfire to warm up by.
             </figcaption>
           </figure>
+          
         </div>
       </section>
       <section class="gallery-group">
-        <h2>Equipment, abilities, and long-term progression</h2>
+        <h2>Worlds and collecting</h2>
         <p>
-          These are the decision-heavy screens: comparing items, shaping skill
-          paths, investing resources, and deciding when to prestige.
+          Roam the world map between fights, from cherry blossom farms to the snowy Frostveil Night, dodge on the move, and open Cases for accessories.
         </p>
-        <div class="gallery-grid">
-          <figure>
+        <div class="gallery-grid g12">
+          
+          <figure class="third" data-cat="worlds">
             <img
-              src="/the-last-echo/screenshots/new/07-equipment-overview.png"
-              alt="Equipment overview with hero, equipped slots, inventory, and character statistics"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/millpond-farm-map-v22.webp"
+              alt="Millpond Farm on the world map, showing the Echo Warden on a path among cherry blossom trees with hunt progress and Auto-walk controls"
+              width="720"
+              height="1280"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Equipment overview</strong>Equipped items and inventory
-              remain visible together for quick build review.
+              <strong>Millpond Farm</strong>Roam the world map, hunt foes and leaders, and let Auto-walk carry you along.
             </figcaption>
           </figure>
-          <figure>
+          <figure class="third" data-cat="worlds">
             <img
-              src="/the-last-echo/screenshots/new/08-equipment-comparison.png"
-              alt="Side-by-side comparison of equipped gear and a replacement item"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/ruins-shrine-bugle-dodge-v22.webp"
+              alt="Echo Warden with a bugle dodging a bat near a red torii gate and shrine steps, with DODGED shown on screen"
+              width="720"
+              height="1280"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Equipment comparison</strong>Item details make the
-              consequence of a replacement visible before committing.
+              <strong>Dodging on the move</strong>Time a dodge to slip past enemy attacks while you roam.
             </figcaption>
           </figure>
-          <figure>
+          <figure class="third" data-cat="worlds">
             <img
-              src="/the-last-echo/screenshots/new/16-inventory-rarities.png"
-              alt="Inventory containing equipment across several visibly distinct rarity tiers"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/night-street-lute-v22.webp"
+              alt="Echo Warden holding a lute on a moonlit town street facing a pumpkin enemy on stage 1-6"
+              width="720"
+              height="1280"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Inventory rarities</strong>Multiple rarity tiers are
-              distinguished in the item collection.
+              <strong>Night street</strong>Night-time town streets, lit by the moon, with the lute in hand.
             </figcaption>
           </figure>
-          <figure>
+          <figure class="banner" data-cat="worlds">
             <img
-              src="/the-last-echo/screenshots/new/17-item-full-details.png"
-              alt="Complete item detail panel showing an item's rarity and statistics"
-              width="2814"
-              height="1582"
+              src="/the-last-echo/screenshots/new/fair-encore-case-v22.webp"
+              alt="Encore Case reveal showing a Shell Ocarina Pendant accessory with its stats, Collect and Open another buttons, and published drop odds"
+              width="1600"
+              height="900"
               loading="lazy"
+              decoding="async"
             />
             <figcaption>
-              <strong>Full item details</strong>A focused view provides the
-              information needed to judge one piece of gear.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/09-skill-tree.png"
-              alt="Branching warrior skill tree with connected nodes and a selected upgrade"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Skill tree</strong>Connected paths let ability investments
-              form a deliberate build.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/10-ability-details.png"
-              alt="Ability detail panel showing its current effect, level, and upgrade information"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Ability details</strong>Effects and costs are presented
-              before an upgrade is confirmed.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/14-hero-upgrade.png"
-              alt="Hero upgrade interface with levels, resources, and resulting power changes"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Hero upgrades</strong>Character investment connects
-              collected resources to measurable growth.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/20-prestige-preview.png"
-              alt="Prestige preview explaining the reset and permanent rewards before confirmation"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Prestige preview</strong>The reset and retained benefits
-              are shown before the long-term decision.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/23-leaderboard.png"
-              alt="Leaderboard ranking players by their current competitive result"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Leaderboard</strong>Competitive results provide an
-              optional comparison for developed builds.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="gallery-group">
-        <h2>Summons and transparent purchasing</h2>
-        <p>
-          Random rewards and optional purchases need clear costs, probabilities,
-          counters, and recoverable error messages.
-        </p>
-        <div class="gallery-grid">
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/11-summon-banner.png"
-              alt="Summon banner with probabilities, available rewards, currency cost, and pity counter"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Summon banner</strong>Reward possibilities and pity
-              progress appear at the decision point.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/12-summon-results.png"
-              alt="A representative multi-item summon result with several reward rarities"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Summon results</strong>A representative result shows the
-              items awarded by a completed summon.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/13-hard-pity-result.png"
-              alt="Top-rarity reward received at the hard-pity threshold"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Hard-pity result</strong>The guaranteed top-rarity outcome
-              demonstrates the visible pity commitment.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/33-store-prices.png"
-              alt="Game store showing a daily free item, battle pass, premium currency quantity, and price"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Store prices</strong>Real-money price, currency quantity,
-              bonuses, and free offers are displayed separately.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/27-error-insufficient-currency.png"
-              alt="Insufficient-currency message explaining why an action cannot be completed"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Insufficient currency</strong>A specific error explains
-              the blocked action instead of silently failing.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="gallery-group">
-        <h2>Settings, accessibility, and privacy</h2>
-        <p>
-          Player control extends beyond combat. The game exposes audio,
-          gameplay, accessibility, account, and privacy options in one settings
-          structure.
-        </p>
-        <div class="gallery-grid">
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/25-settings-general.png"
-              alt="General settings screen with audio and gameplay navigation options"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>General settings</strong>Common preferences are grouped
-              into predictable categories.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/26-settings-accessibility.png"
-              alt="Accessibility settings including colorblind mode, reduced motion, reduced flashing, high contrast, control position, and UI size"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Accessibility controls</strong>Color, motion, flashing,
-              contrast, control placement, and UI-size options adapt the
-              experience.
-            </figcaption>
-          </figure>
-          <figure>
-            <img
-              src="/the-last-echo/screenshots/new/35-privacy-account-deletion.png"
-              alt="Privacy and account screen containing data controls and account-deletion access"
-              width="2814"
-              height="1582"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Privacy and account deletion</strong>Account and data
-              controls are available from within the game settings.
+              <strong>Encore Case</strong>Open an Encore Case for accessories like the Shell Ocarina Pendant. The odds are shown right on the screen.
             </figcaption>
           </figure>
         </div>
@@ -473,5 +263,13 @@
       ><a href="/the-last-echo/support.html">Support</a>
       <p>© 2026 The Last Echo · runsIT</p>
     </footer>
+  <div class="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+      <span class="lb-count" aria-live="polite"></span>
+      <button type="button" class="lb-close" aria-label="Close">&times;</button>
+      <button type="button" class="lb-prev" aria-label="Previous screenshot">&#8249;</button>
+      <figure><img alt="" /><figcaption></figcaption></figure>
+      <button type="button" class="lb-next" aria-label="Next screenshot">&#8250;</button>
+    </div>
+    <script src="/the-last-echo/gallery-live.js?v=2" defer></script>
   </body>
 </html>
