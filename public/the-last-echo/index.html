@@ -961,6 +961,12 @@
   .btn,.card{transition:none}
 }
 </style>
+    <link rel="stylesheet" href="/the-last-echo/live.css?v=2" />
+  <script>
+    /* world atmosphere before first paint */
+    try { var w = localStorage.getItem("tle_world"); if (w === "frostveil" || w === "mother") document.documentElement.setAttribute("data-world", w); } catch (e) {}
+    document.documentElement.setAttribute("data-world", document.documentElement.getAttribute("data-world") || "millpond");
+  </script>
   </head>
   <body>
     <!-- ============ NAV ============ -->
@@ -986,8 +992,10 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
+      <canvas class="hero-amb" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-copy">
+          <div class="world-toggle" role="group" aria-label="World atmosphere"><span class="wt-label">World</span><button type="button" data-world="millpond" aria-pressed="true" style="--dot:#5fd08a"><i></i>Millpond Grove</button><button type="button" data-world="frostveil" aria-pressed="false" style="--dot:#6fd3e6"><i></i>Frostveil Night</button><button type="button" data-world="mother" aria-pressed="false" style="--dot:#e8705a"><i></i>Mother Night</button></div>
           <p class="eyebrow">FREE ON iOS &amp; ANDROID · v2.1.1 LIVE</p>
           <h1><span class="game">The Last Echo</span> <span class="hook">Slay demons with music.</span></h1>
           <p class="lede">Demons have one weakness: music. Grab bagpipes, a grand piano or a didgeridoo, auto-battle through 20 world bosses, then face The Mother in endless mode.</p>
@@ -1017,6 +1025,38 @@
       </div>
     </div>
 
+        <!-- ============ HERO SWITCHER ============ -->
+    <section class="heroes" id="heroes">
+      <div class="wrap hero-switch" data-active="echo">
+        <div class="hwrap">
+          <div class="hcopy">
+            <div class="kicker">Two heroes</div>
+            <h2>Pick your hero</h2>
+            <div class="hero-tabs" role="tablist" aria-label="Pick your hero">
+              <button type="button" role="tab" data-hero="echo" aria-selected="true">Echo Warden</button>
+              <button type="button" role="tab" data-hero="chordbreaker" aria-selected="false" tabindex="-1">Chordbreaker</button>
+            </div>
+            <div class="hero-panel on" data-hero="echo" role="tabpanel">
+              <span class="role">Ranged · Harmonic Encore</span>
+              <h3>Echo Warden</h3>
+              <p>Fights from a distance and builds resonance with every shot.</p>
+              <ul><li>Harmonic Encore: unleash a sweeping harmonic burst that empowers your Chants</li><li>Strings, brass, keys, woodwind and percussion weapons made for ranged play</li></ul>
+            </div>
+            <div class="hero-panel" data-hero="chordbreaker" role="tabpanel">
+              <span class="role">Melee · Shatter Rhythm</span>
+              <h3>Chordbreaker</h3>
+              <p>Fights up close and builds combat momentum with each strike.</p>
+              <ul><li>Shatter Rhythm: slam into foes with a heavy cleave and raise Steel Ward</li><li>Weapons from all five instrument families, tuned for melee</li></ul>
+            </div>
+          </div>
+          <div class="hart">
+            <img class="on" data-hero="echo" src="/the-last-echo/screenshots/new/echo-warden-select-v21.webp" alt="Character select screen showing the redesigned Echo Warden" width="1600" height="736" loading="lazy" decoding="async" />
+            <img data-hero="chordbreaker" src="/the-last-echo/screenshots/new/chordbreaker-select-v21.webp" alt="Character select screen showing the redesigned Chordbreaker" width="1600" height="736" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SEE IT IN MOTION ============ -->
     <section class="motion" id="screens">
       <div class="wrap">
@@ -1025,6 +1065,7 @@
           <h2>See it in motion</h2>
           <p>Portrait gameplay captured straight from the game. The clips are silent here; in the game, every hit plays a note.</p>
         </div>
+        <div class="motion-bento">
         <div class="phones">
           <figure class="phone-card">
             <div class="phone">
@@ -1075,11 +1116,24 @@
           <a class="btn" href="/the-last-echo/gallery.html">Explore all gameplay screenshots</a>
           <a class="btn" href="/the-last-echo/guides/game-systems-reference.html">Read the systems reference</a>
         </div>
+        <aside class="motion-side">
+          <a class="ms-shot" href="/the-last-echo/gallery.html"><img src="/the-last-echo/screenshots/new/stave-combat-landscape-v22.webp" alt="Landscape Stave Combat in a cherry blossom garden with the Echo Warden" width="1280" height="720" loading="lazy" decoding="async" /><span>Stave combat</span></a>
+          <div class="ms-card">
+            <h3>Every hit plays a note</h3>
+            <ul><li>Tap RIFF in time with the stave for PERFECT hits and Encore combos</li><li>Roll through enemy attacks with a well-timed dodge</li><li>Roam the world map between fights, from cherry groves to snowy nights</li></ul>
+            <div class="ms-links">
+              <a class="btn" href="/the-last-echo/gallery.html">Explore all gameplay screenshots</a>
+              <a class="btn" href="/the-last-echo/guides/game-systems-reference.html">Read the systems reference</a>
+            </div>
+          </div>
+        </aside>
+        </div>
+        
       </div>
     </section>
 
     <!-- ============ ARSENAL & BOSSES ============ -->
-    <section class="arsenal" id="arsenal">
+    <section class="arsenal f-all" id="arsenal">
       <div class="wrap">
         <div class="head">
           <div class="kicker">Musical arsenal &amp; world bosses</div>
@@ -1087,17 +1141,21 @@
           <p>70 musical weapons across two classes, Echo Warden and Chordbreaker. Here are a few, plus some of the 20 world bosses waiting for you.</p>
         </div>
         <h3 class="subhead">Weapons</h3>
+        <div class="arsenal-bar">
+          <div class="pills" role="group"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="weapons" aria-pressed="false">Weapons</button><button type="button" data-filter="bosses" aria-pressed="false">World bosses</button></div>
+          <span class="arsenal-hint">Tap a weapon to hear its note</span>
+        </div>
         <ul class="weapons">
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-brass-rare_t4.png" alt="Brass weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Brass</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-keys-legendary_t4.png" alt="Keys weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Keys</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-percussion-mythic_t4.png" alt="Percussion weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Percussion</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-strings-transcendent_t4.png" alt="Strings weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Strings</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-woodwind-divine_t4.png" alt="Woodwind weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Woodwind</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-brass-divine_t4.png" alt="Brass weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Brass</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-keys-mythic_t4.png" alt="Keys weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Keys</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-percussion-transcendent_t4.png" alt="Percussion weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Percussion</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-strings-legendary_t1.png" alt="Strings weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Strings</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-woodwind-rare_t4.png" alt="Woodwind weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Woodwind</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/echo_warden-brass-rare_t4.png" alt="Brass weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Brass</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/echo_warden-keys-legendary_t4.png" alt="Keys weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Keys</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/echo_warden-percussion-mythic_t4.png" alt="Percussion weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Percussion</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/echo_warden-strings-transcendent_t4.png" alt="Strings weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Strings</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/echo_warden-woodwind-divine_t4.png" alt="Woodwind weapon sprite for the Echo Warden class" width="192" height="192" loading="lazy" decoding="async" /><b>Woodwind</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/chordbreaker-brass-divine_t4.png" alt="Brass weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Brass</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/chordbreaker-keys-mythic_t4.png" alt="Keys weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Keys</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/chordbreaker-percussion-transcendent_t4.png" alt="Percussion weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Percussion</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/chordbreaker-strings-legendary_t1.png" alt="Strings weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Strings</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">Play note</span></li>
+            <li class="wcard" data-play-label="Play note"><img src="/the-last-echo/img/arsenal/chordbreaker-woodwind-rare_t4.png" alt="Woodwind weapon sprite for the Chordbreaker class" width="192" height="192" loading="lazy" decoding="async" /><b>Woodwind</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">Play note</span></li>
         </ul>
         <div class="bosses-wrap">
           <h3 class="subhead">World bosses</h3>
@@ -1148,13 +1206,7 @@
             <small>Saved on this device only.</small>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ FAIR PLAY ============ -->
-    <section class="fair" id="fair">
-      <div class="wrap">
-        <div class="fair-box">
+        <div class="fair-box fair-card" id="fair">
           <div class="txt">
             <div class="kicker">The fair-play promise</div>
             <h2>RNG that actually feels fair</h2>
@@ -1200,6 +1252,13 @@
       </div>
     </section>
 
+    <!-- ============ FAIR PLAY ============ -->
+    <section class="fair" id="fair">
+      <div class="wrap">
+        
+      </div>
+    </section>
+
     <!-- ============ DOWNLOAD CTA ============ -->
     <section class="cta" id="download">
       <div class="wrap">
@@ -1215,6 +1274,8 @@
     </section>
 
     <!-- ============ FOOTER ============ -->
+    <div class="px-strip" aria-hidden="true"><span class="px-moon"></span><div class="px-track"><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><span class="px-item note" style="--d:0.12s">♪</span><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-strings-transcendent_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.24s" /><span class="px-item note" style="--d:0.36s">♫</span><img class="px-item" src="/the-last-echo/img/arsenal/chordbreaker-brass-divine_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.48s" /><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><span class="px-item note" style="--d:0.12s">♩</span><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-percussion-mythic_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.24s" /><img class="px-item" src="/the-last-echo/img/arsenal/chordbreaker-keys-mythic_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.36s" /><span class="px-item note" style="--d:0.48s">♬</span><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-woodwind-divine_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.12s" /><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><span class="px-item note" style="--d:0.12s">♪</span><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-strings-transcendent_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.24s" /><span class="px-item note" style="--d:0.36s">♫</span><img class="px-item" src="/the-last-echo/img/arsenal/chordbreaker-brass-divine_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.48s" /><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><span class="px-item note" style="--d:0.12s">♩</span><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-percussion-mythic_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.24s" /><img class="px-item" src="/the-last-echo/img/arsenal/chordbreaker-keys-mythic_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.36s" /><span class="px-item note" style="--d:0.48s">♬</span><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-woodwind-divine_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.12s" /></div><span class="px-ground"></span></div>
+
     <footer>
       <div class="wrap">
         <div class="fcols">
@@ -1343,5 +1404,6 @@
         try { show(localStorage.getItem("tle_poll_instrument")); } catch (e) {}
       })();
     </script>
+    <script src="/the-last-echo/live.js?v=2" defer></script>
   </body>
 </html>

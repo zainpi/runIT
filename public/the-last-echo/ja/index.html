@@ -966,6 +966,12 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
   .btn,.card{transition:none}
 }
 </style>
+    <link rel="stylesheet" href="/the-last-echo/live.css?v=2" />
+  <script>
+    /* world atmosphere before first paint */
+    try { var w = localStorage.getItem("tle_world"); if (w === "frostveil" || w === "mother") document.documentElement.setAttribute("data-world", w); } catch (e) {}
+    document.documentElement.setAttribute("data-world", document.documentElement.getAttribute("data-world") || "millpond");
+  </script>
   </head>
   <body>
     <!-- ============ NAV ============ -->
@@ -990,8 +996,10 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
+      <canvas class="hero-amb" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-copy">
+          <div class="world-toggle" role="group" aria-label="ワールドの雰囲気"><span class="wt-label">ワールド</span><button type="button" data-world="millpond" aria-pressed="true" style="--dot:#5fd08a"><i></i>Millpondの森</button><button type="button" data-world="frostveil" aria-pressed="false" style="--dot:#6fd3e6"><i></i>Frostveilの夜</button><button type="button" data-world="mother" aria-pressed="false" style="--dot:#e8705a"><i></i>Mother Night</button></div>
           <p class="eyebrow">iOS・Androidで無料 · v2.1.1 配信中</p>
           <h1><span class="game">The Last Echo</span> <span class="hook">音楽で悪魔を倒せ。</span></h1>
           <p class="lede">悪魔の弱点はただひとつ、音楽。バグパイプ、グランドピアノ、ディジュリドゥを手に取り、20体のワールドボスをオートバトルで突破して、エンドレスモードでThe Motherに挑もう。</p>
@@ -1021,6 +1029,38 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
       </div>
     </div>
 
+        <!-- ============ HERO SWITCHER ============ -->
+    <section class="heroes" id="heroes">
+      <div class="wrap hero-switch" data-active="echo">
+        <div class="hwrap">
+          <div class="hcopy">
+            <div class="kicker">2人のヒーロー</div>
+            <h2>ヒーローを選ぼう</h2>
+            <div class="hero-tabs" role="tablist" aria-label="ヒーローを選ぼう">
+              <button type="button" role="tab" data-hero="echo" aria-selected="true">Echo Warden</button>
+              <button type="button" role="tab" data-hero="chordbreaker" aria-selected="false" tabindex="-1">Chordbreaker</button>
+            </div>
+            <div class="hero-panel on" data-hero="echo" role="tabpanel">
+              <span class="role">遠距離 · Harmonic Encore</span>
+              <h3>Echo Warden</h3>
+              <p>遠くから戦い、攻撃するたびに共鳴をためる。</p>
+              <ul><li>Harmonic Encore：大きく響くハーモニーの一撃でChantを強化する</li><li>遠距離戦向けの弦楽器・金管・鍵盤・木管・打楽器の武器</li></ul>
+            </div>
+            <div class="hero-panel" data-hero="chordbreaker" role="tabpanel">
+              <span class="role">近距離 · Shatter Rhythm</span>
+              <h3>Chordbreaker</h3>
+              <p>間近で戦い、攻撃するたびに戦闘の勢いをためる。</p>
+              <ul><li>Shatter Rhythm：重い一撃で敵に叩き込み、Steel Wardをまとう</li><li>近距離戦向けに調整された5つの楽器ファミリーの武器</li></ul>
+            </div>
+          </div>
+          <div class="hart">
+            <img class="on" data-hero="echo" src="/the-last-echo/screenshots/new/echo-warden-select-v21.webp" alt="Character select screen showing the redesigned Echo Warden" width="1600" height="736" loading="lazy" decoding="async" />
+            <img data-hero="chordbreaker" src="/the-last-echo/screenshots/new/chordbreaker-select-v21.webp" alt="Character select screen showing the redesigned Chordbreaker" width="1600" height="736" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SEE IT IN MOTION ============ -->
     <section class="motion" id="screens">
       <div class="wrap">
@@ -1029,6 +1069,7 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
           <h2>動くゲーム画面</h2>
           <p>ゲームから直接収録した縦画面のプレイ映像です。ここでは無音ですが、ゲーム内では攻撃するたびに音が鳴ります。</p>
         </div>
+        <div class="motion-bento">
         <div class="phones">
           <figure class="phone-card">
             <div class="phone">
@@ -1078,11 +1119,23 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
         <div class="gallery-more">
           <a class="btn" href="/the-last-echo/gallery.html" hreflang="en">すべてのスクリーンショットを見る（英語）</a>
         </div>
+        <aside class="motion-side">
+          <a class="ms-shot" href="/the-last-echo/gallery.html" hreflang="en"><img src="/the-last-echo/screenshots/new/stave-combat-landscape-v22.webp" alt="Landscape Stave Combat in a cherry blossom garden with the Echo Warden" width="1280" height="720" loading="lazy" decoding="async" /><span>五線譜バトル</span></a>
+          <div class="ms-card">
+            <h3>すべての一撃が音符になる</h3>
+            <ul><li>五線譜のリズムに合わせてRIFFを押し、PERFECT判定とEncoreコンボを狙おう</li><li>タイミングよく回避して敵の攻撃をかわそう</li><li>桜の森から雪の夜まで、戦いの合間にワールドマップを歩き回ろう</li></ul>
+            <div class="ms-links">
+              <a class="btn" href="/the-last-echo/gallery.html" hreflang="en">すべてのスクリーンショットを見る（英語）</a>
+            </div>
+          </div>
+        </aside>
+        </div>
+        
       </div>
     </section>
 
     <!-- ============ ARSENAL & BOSSES ============ -->
-    <section class="arsenal" id="arsenal">
+    <section class="arsenal f-all" id="arsenal">
       <div class="wrap">
         <div class="head">
           <div class="kicker">音楽の武器庫とワールドボス</div>
@@ -1090,17 +1143,21 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
           <p>Echo WardenとChordbreaker、2つのクラスにまたがる70種の音楽武器。その一部と、待ち受ける20体のワールドボスの一部を紹介します。</p>
         </div>
         <h3 class="subhead">武器</h3>
+        <div class="arsenal-bar">
+          <div class="pills" role="group"><button type="button" data-filter="all" aria-pressed="true">すべて</button><button type="button" data-filter="weapons" aria-pressed="false">武器</button><button type="button" data-filter="bosses" aria-pressed="false">ワールドボス</button></div>
+          <span class="arsenal-hint">武器をタップして音を聞こう</span>
+        </div>
         <ul class="weapons">
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-brass-rare_t4.png" alt="Echo Wardenクラスの金管武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>金管</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-keys-legendary_t4.png" alt="Echo Wardenクラスの鍵盤武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>鍵盤</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-percussion-mythic_t4.png" alt="Echo Wardenクラスの打楽器武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>打楽器</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-strings-transcendent_t4.png" alt="Echo Wardenクラスの弦楽器武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>弦楽器</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/echo_warden-woodwind-divine_t4.png" alt="Echo Wardenクラスの木管武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>木管</b><span class="cls cls-echo_warden">Echo Warden</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-brass-divine_t4.png" alt="Chordbreakerクラスの金管武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>金管</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-keys-mythic_t4.png" alt="Chordbreakerクラスの鍵盤武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>鍵盤</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-percussion-transcendent_t4.png" alt="Chordbreakerクラスの打楽器武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>打楽器</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-strings-legendary_t1.png" alt="Chordbreakerクラスの弦楽器武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>弦楽器</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
-            <li class="wcard"><img src="/the-last-echo/img/arsenal/chordbreaker-woodwind-rare_t4.png" alt="Chordbreakerクラスの木管武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>木管</b><span class="cls cls-chordbreaker">Chordbreaker</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/echo_warden-brass-rare_t4.png" alt="Echo Wardenクラスの金管武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>金管</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/echo_warden-keys-legendary_t4.png" alt="Echo Wardenクラスの鍵盤武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>鍵盤</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/echo_warden-percussion-mythic_t4.png" alt="Echo Wardenクラスの打楽器武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>打楽器</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/echo_warden-strings-transcendent_t4.png" alt="Echo Wardenクラスの弦楽器武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>弦楽器</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/echo_warden-woodwind-divine_t4.png" alt="Echo Wardenクラスの木管武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>木管</b><span class="cls cls-echo_warden">Echo Warden</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/chordbreaker-brass-divine_t4.png" alt="Chordbreakerクラスの金管武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>金管</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/chordbreaker-keys-mythic_t4.png" alt="Chordbreakerクラスの鍵盤武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>鍵盤</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/chordbreaker-percussion-transcendent_t4.png" alt="Chordbreakerクラスの打楽器武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>打楽器</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/chordbreaker-strings-legendary_t1.png" alt="Chordbreakerクラスの弦楽器武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>弦楽器</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
+            <li class="wcard" data-play-label="音を鳴らす"><img src="/the-last-echo/img/arsenal/chordbreaker-woodwind-rare_t4.png" alt="Chordbreakerクラスの木管武器のスプライト" width="192" height="192" loading="lazy" decoding="async" /><b>木管</b><span class="cls cls-chordbreaker">Chordbreaker</span><span class="play" aria-hidden="true">音を鳴らす</span></li>
         </ul>
         <div class="bosses-wrap">
           <h3 class="subhead">ワールドボス</h3>
@@ -1151,13 +1208,7 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
             <small>この端末にのみ保存されます。</small>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ FAIR PLAY ============ -->
-    <section class="fair" id="fair">
-      <div class="wrap">
-        <div class="fair-box">
+        <div class="fair-box fair-card" id="fair">
           <div class="txt">
             <div class="kicker">フェアプレイの約束</div>
             <h2>本当に公正だと感じられる確率</h2>
@@ -1197,6 +1248,13 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
       </div>
     </section>
 
+    <!-- ============ FAIR PLAY ============ -->
+    <section class="fair" id="fair">
+      <div class="wrap">
+        
+      </div>
+    </section>
+
     <!-- ============ DOWNLOAD CTA ============ -->
     <section class="cta" id="download">
       <div class="wrap">
@@ -1212,6 +1270,8 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
     </section>
 
     <!-- ============ FOOTER ============ -->
+    <div class="px-strip" aria-hidden="true"><span class="px-moon"></span><div class="px-track"><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><span class="px-item note" style="--d:0.12s">♪</span><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-strings-transcendent_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.24s" /><span class="px-item note" style="--d:0.36s">♫</span><img class="px-item" src="/the-last-echo/img/arsenal/chordbreaker-brass-divine_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.48s" /><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><span class="px-item note" style="--d:0.12s">♩</span><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-percussion-mythic_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.24s" /><img class="px-item" src="/the-last-echo/img/arsenal/chordbreaker-keys-mythic_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.36s" /><span class="px-item note" style="--d:0.48s">♬</span><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-woodwind-divine_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.12s" /><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><span class="px-item note" style="--d:0.12s">♪</span><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-strings-transcendent_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.24s" /><span class="px-item note" style="--d:0.36s">♫</span><img class="px-item" src="/the-last-echo/img/arsenal/chordbreaker-brass-divine_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.48s" /><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><span class="px-item note" style="--d:0.12s">♩</span><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-percussion-mythic_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.24s" /><img class="px-item" src="/the-last-echo/img/arsenal/chordbreaker-keys-mythic_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.36s" /><span class="px-item note" style="--d:0.48s">♬</span><img class="px-item" src="/the-last-echo/img/mushroom.png" alt="" width="60" height="48" loading="lazy" decoding="async" style="--d:0.0s" /><img class="px-item" src="/the-last-echo/img/arsenal/echo_warden-woodwind-divine_t4.png" alt="" width="52" height="52" loading="lazy" decoding="async" style="--d:0.12s" /></div><span class="px-ground"></span></div>
+
     <footer>
       <div class="wrap">
         <div class="fcols">
@@ -1337,5 +1397,6 @@ body{line-break:strict;word-break:auto-phrase;overflow-wrap:anywhere}
         try { show(localStorage.getItem("tle_poll_instrument")); } catch (e) {}
       })();
     </script>
+    <script src="/the-last-echo/live.js?v=2" defer></script>
   </body>
 </html>

@@ -22,6 +22,7 @@
     <meta property="og:image" content="https://runs-it.com/the-last-echo/img/og-v21.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://runs-it.com/the-last-echo/img/og-v21.png" />
+    <link rel="stylesheet" href="/the-last-echo/gallery-live.css?v=2" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -57,13 +58,19 @@
       <p class="meta">
         Original in-game captures from v2.1 and v2.2 · Updated December 24, 2026
       </p>
+      <div class="gal-filters" role="group" aria-label="Filter screenshots">
+        <button type="button" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" data-cat="heroes" aria-pressed="false">Heroes</button>
+        <button type="button" data-cat="combat" aria-pressed="false">Combat &amp; Bosses</button>
+        <button type="button" data-cat="worlds" aria-pressed="false">Worlds &amp; Loot</button>
+      </div>
       <section class="gallery-group">
         <h2>Pick your hero</h2>
         <p>
           The Last Echo has two heroes, each with its own weapons and class ability. Switch between the redesigned Echo Warden and Chordbreaker and pick a look before you head out.
         </p>
-        <div class="gallery-grid mixed">
-          <figure>
+        <div class="gallery-grid g12">
+          <figure class="wide" data-cat="heroes">
             <img
               src="/the-last-echo/screenshots/new/echo-warden-select-v21.webp"
               alt="Character select screen showing the redesigned Echo Warden in the Midnight Ivory look, a ranged hero with the Harmonic Encore class ability"
@@ -76,7 +83,7 @@
               <strong>Echo Warden</strong>Ranged. Builds resonance with every shot and unleashes Harmonic Encore to empower your Chants.
             </figcaption>
           </figure>
-          <figure>
+          <figure class="wide" data-cat="heroes">
             <img
               src="/the-last-echo/screenshots/new/chordbreaker-select-v21.webp"
               alt="Character select screen showing the redesigned Chordbreaker in a dark coat with a red scarf, a melee hero with the Shatter Rhythm class ability"
@@ -92,12 +99,12 @@
         </div>
       </section>
       <section class="gallery-group">
-        <h2>Combat, bosses, and worlds</h2>
+        <h2>Combat and bosses</h2>
         <p>
-          Time your Riffs to the beat on the stave, roll out of enemy attacks, and take on bosses and elites across the worlds, from cherry blossom groves to the snowy Frostveil Night.
+          Time your Riffs to the beat on the stave, roll out of enemy attacks, and take on bosses and elites like Cinder, the Kitsune, and Mother Night.
         </p>
-        <div class="gallery-grid mixed">
-          <figure>
+        <div class="gallery-grid g12">
+          <figure class="wide" data-cat="combat">
             <img
               src="/the-last-echo/screenshots/new/hero-mother-night-v21.webp"
               alt="Echo Warden with prism rainbow wings fighting the Mother Night boss and her guards on stage 10-10"
@@ -110,7 +117,7 @@
               <strong>Mother Night</strong>The stage 10-10 boss and her guard markers, fought by the Echo Warden with prism wings.
             </figcaption>
           </figure>
-          <figure>
+          <figure class="wide" data-cat="combat">
             <img
               src="/the-last-echo/screenshots/new/stave-combat-landscape-v22.webp"
               alt="Landscape Stave Combat in a cherry blossom garden: the Echo Warden with butterfly wings lands a PERFECT and triggers ENCORE against a Kitsune on stage 1-2"
@@ -123,7 +130,7 @@
               <strong>Stave combat</strong>Landscape Stave Combat: hit the notes on the stave, chain PERFECT timings, and trigger an ENCORE.
             </figcaption>
           </figure>
-          <figure class="portrait">
+          <figure data-cat="combat">
             <img
               src="/the-last-echo/screenshots/new/cinder-boss-cherry-blossom-v22.webp"
               alt="Portrait battle against the Cinder boss on stage 1-9 in a cherry blossom grove, with the stave and RIFF button below"
@@ -136,7 +143,7 @@
               <strong>Cinder</strong>The Cinder boss on stage 1-9, with the rhythm stave and RIFF controls.
             </figcaption>
           </figure>
-          <figure class="portrait">
+          <figure data-cat="combat">
             <img
               src="/the-last-echo/screenshots/new/kitsune-elite-v22.webp"
               alt="Portrait fight against the Kitsune elite on stage 1-8, showing a GOOD timing and Combo 3 on the rhythm stave"
@@ -149,7 +156,7 @@
               <strong>Kitsune elite</strong>An elite Kitsune on stage 1-8. Dodge at the right moment to keep your combo going.
             </figcaption>
           </figure>
-          <figure class="portrait">
+          <figure data-cat="combat">
             <img
               src="/the-last-echo/screenshots/new/stave-rhythm-encore-v22.webp"
               alt="Echo Warden landing a PERFECT hit with an ENCORE and Combo 9 against a pumpkin enemy in the forest on stage 1-4"
@@ -162,7 +169,7 @@
               <strong>Perfect hits and Encore</strong>Nail the timing for a PERFECT, build your combo, and trigger an ENCORE.
             </figcaption>
           </figure>
-          <figure class="portrait">
+          <figure data-cat="combat">
             <img
               src="/the-last-echo/screenshots/new/frostveil-night-portrait-v22.webp"
               alt="Frostveil Night on stage 7-4: the Echo Warden in a winter sweater stands by lanterns and a campfire in falling snow, with the portrait rhythm controls below"
@@ -175,15 +182,17 @@
               <strong>Frostveil Night</strong>World 7 at night: falling snow, lantern light, and a campfire to warm up by.
             </figcaption>
           </figure>
+          
         </div>
       </section>
       <section class="gallery-group">
-        <h2>Exploring and collecting</h2>
+        <h2>Worlds and collecting</h2>
         <p>
-          Roam the world map between fights, dodge on the move, and open Cases for accessories.
+          Roam the world map between fights, from cherry blossom farms to the snowy Frostveil Night, dodge on the move, and open Cases for accessories.
         </p>
-        <div class="gallery-grid mixed">
-          <figure class="portrait">
+        <div class="gallery-grid g12">
+          
+          <figure class="third" data-cat="worlds">
             <img
               src="/the-last-echo/screenshots/new/millpond-farm-map-v22.webp"
               alt="Millpond Farm on the world map, showing the Echo Warden on a path among cherry blossom trees with hunt progress and Auto-walk controls"
@@ -196,7 +205,7 @@
               <strong>Millpond Farm</strong>Roam the world map, hunt foes and leaders, and let Auto-walk carry you along.
             </figcaption>
           </figure>
-          <figure class="portrait">
+          <figure class="third" data-cat="worlds">
             <img
               src="/the-last-echo/screenshots/new/ruins-shrine-bugle-dodge-v22.webp"
               alt="Echo Warden with a bugle dodging a bat near a red torii gate and shrine steps, with DODGED shown on screen"
@@ -209,7 +218,7 @@
               <strong>Dodging on the move</strong>Time a dodge to slip past enemy attacks while you roam.
             </figcaption>
           </figure>
-          <figure class="portrait">
+          <figure class="third" data-cat="worlds">
             <img
               src="/the-last-echo/screenshots/new/night-street-lute-v22.webp"
               alt="Echo Warden holding a lute on a moonlit town street facing a pumpkin enemy on stage 1-6"
@@ -222,7 +231,7 @@
               <strong>Night street</strong>Night-time town streets, lit by the moon, with the lute in hand.
             </figcaption>
           </figure>
-          <figure>
+          <figure class="banner" data-cat="worlds">
             <img
               src="/the-last-echo/screenshots/new/fair-encore-case-v22.webp"
               alt="Encore Case reveal showing a Shell Ocarina Pendant accessory with its stats, Collect and Open another buttons, and published drop odds"
@@ -254,5 +263,13 @@
       ><a href="/the-last-echo/support.html">Support</a>
       <p>© 2026 The Last Echo · runsIT</p>
     </footer>
+  <div class="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+      <span class="lb-count" aria-live="polite"></span>
+      <button type="button" class="lb-close" aria-label="Close">&times;</button>
+      <button type="button" class="lb-prev" aria-label="Previous screenshot">&#8249;</button>
+      <figure><img alt="" /><figcaption></figcaption></figure>
+      <button type="button" class="lb-next" aria-label="Next screenshot">&#8250;</button>
+    </div>
+    <script src="/the-last-echo/gallery-live.js?v=2" defer></script>
   </body>
 </html>
